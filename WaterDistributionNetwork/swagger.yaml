@@ -1,52 +1,195 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    WaterDistributionNetwork: 
-      $ref: "https://smart-data-models.github.io/dataModel.WaterDistribution/WaterDistributionNetwork/model.yaml#/WaterDistributionNetwork"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WaterDistribution/WaterDistributionNetwork/swagger.yaml
 info:
-  description:  |
-    A Data Model for water supply network in a city.
   title: WaterDistributionNetwork
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - WaterDistributionNetwork
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterDistribution/WaterDistributionNetwork/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterDistribution/WaterDistributionNetwork/examples/example-normalized.jsonld"
+  description: A Data Model for water supply network in a city.
+  version: 0.0.2
+externalDocs:
+  description: WaterDistributionNetwork data model
+  url: https://github.com/smart-data-models/dataModel.WaterDistribution/tree/master/WaterDistributionNetwork
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getWaterDistributionNetworkEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - WaterDistributionNetwork
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/WaterDistributionNetwork'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterDistribution/WaterDistributionNetwork/examples/example.jsonld'
+                  value:
+                  - id: uri:ngsi-ld:WaterDistributionNetwork:0001
+                    type: WaterDistributionNetwork
+                    tankDiameter: 10
+                    totalML: 250
+                    tankCapacity: 500
+                    waterFlow: 14
+                    tankBreadth: 50
+                    tankDepth: 200
+                    flowrate: 70
+                    tankLength: 300
+                    waterTemperature: 20
+                    waterPressure: 5
+                    turbidityTSA:
+                      avgOverTime: 14
+                      maxOverTime: 23
+                      instValue: 34
+                      minOverTime: 12
+                    clTSA:
+                      avgOverTime: 6
+                      maxOverTime: 20
+                      instValue: 12
+                      minOverTime: 23
+                    pHTSA:
+                      avgOverTime: 6
+                      maxOverTime: 8
+                      instValue: 7
+                      minOverTime: 6
+                    deviceInfo:
+                      rfID: '345438'
+                      deviceBatteryStatus: Connected
+                      deviceName: ' Device 4'
+                      deviceID: '234'
+                      measurand: '2'
+                      deviceSimNumber: '9883829934'
+                      deviceModel:
+                        brandName: Trumen Technologies Private Limited
+                        manufacturerName: Trumen Technologies Private Limited
+                        modelName: Model 4
+                        modelURL: https://trumen.in/
+                    waterLevel: 57
+                    tankName: Tank 16
+                    tankShape: Cylindrical
+                    observationDateTime: '2021-03-11T15:51:02+05:30'
+                    compensatedTDS: 25
+                    uncompensatedTDS: 27
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterDistribution/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterDistribution/WaterDistributionNetwork/examples/example-normalized.jsonld'
+                  value:
+                  - id: uri:ngsi-ld:WaterDistributionNetwork:0001
+                    type: WaterDistributionNetwork
+                    tankDiameter:
+                      type: Property
+                      value: 10
+                    totalML:
+                      type: Property
+                      value: 250
+                    tankCapacity:
+                      type: Property
+                      value: 500
+                    waterFlow:
+                      type: Property
+                      value: 14
+                    tankBreadth:
+                      type: Property
+                      value: 50
+                    tankDepth:
+                      type: Property
+                      value: 200
+                    flowrate:
+                      type: Property
+                      value: 70
+                    tankLength:
+                      type: Property
+                      value: 300
+                    waterTemperature:
+                      type: Property
+                      value: 20
+                    waterPressure:
+                      type: Property
+                      value: 5
+                    turbidityTSA:
+                      type: Property
+                      value:
+                        avgOverTime: 14
+                        maxOverTime: 23
+                        instValue: 34
+                        minOverTime: 12
+                    clTSA:
+                      type: Property
+                      value:
+                        avgOverTime: 6
+                        maxOverTime: 20
+                        instValue: 12
+                        minOverTime: 23
+                    pHTSA:
+                      type: Property
+                      value:
+                        avgOverTime: 6
+                        maxOverTime: 8
+                        instValue: 7
+                        minOverTime: 6
+                    deviceInfo:
+                      type: Property
+                      value:
+                        rfID: '345438'
+                        deviceBatteryStatus: Connected
+                        deviceName: ' Device 4'
+                        deviceID: '234'
+                        measurand: '2'
+                        deviceSimProperty: '9883829934'
+                        deviceModel:
+                          brandName: Trumen Technologies Private Limited
+                          manufacturerName: Trumen Technologies Private Limited
+                          modelName: Model 4
+                          modelURL: https://trumen.in/
+                    waterLevel:
+                      type: Property
+                      value: 57
+                    tankName:
+                      type: Property
+                      value: Tank 16
+                    tankShape:
+                      type: Property
+                      value: Cylindrical
+                    observationDateTime:
+                      type: Property
+                      value:
+                        '@type': Date-Time
+                        '@value': '2021-03-11T15:51:02+05:30'
+                    compensatedTDS:
+                      type: Property
+                      value: 25
+                    uncompensatedTDS:
+                      type: Property
+                      value: 27
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterDistribution/master/context.jsonld
+components:
+  schemas:
+    WaterDistributionNetwork:
+      $ref: https://smart-data-models.github.io/dataModel.WaterDistribution/WaterDistributionNetwork/model.yaml#/WaterDistributionNetwork
